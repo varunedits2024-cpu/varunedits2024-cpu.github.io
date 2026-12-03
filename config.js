@@ -71,11 +71,11 @@ window.SITE = {
 
   /* ======================================================================
      2. SECTIONS — reorder or remove names to change the page.
-        Available: "hero", "work", "process", "about", "testimonials", "booking", "faq"
+        Available: "hero", "work", "process", "about", "testimonials", "booking", "socials", "faq"
         "booking" is the only Book-a-Call spot; the header's "Contact us" jumps to it.
         The client logos ("clients" below) show inside the hero, under the buttons.
      ====================================================================== */
-  sections: ["hero", "work", "process", "about", "testimonials", "booking", "faq"],
+  sections: ["hero", "work", "process", "about", "testimonials", "booking", "socials", "faq"],
 
   /* ======================================================================
      3. CONTENT
@@ -119,6 +119,14 @@ window.SITE = {
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/theeditroom.mp4/" },
     { name: "X",         icon: "x",         url: "https://x.com/the_editroomx" }
   ],
+
+  // The "socials" section (just before the FAQ): a card per link above, with the real
+  // Instagram / X logos and the @handle (taken from the link). While "socials" is in
+  // `sections`, the footer leaves out its own "Follow" links.
+  follow: {
+    eyebrow: "Socials",
+    heading: "Follow my *work*"
+  },
 
   booking: {
     // Calendly (or Cal.com) booking link — shows the live booking calendar

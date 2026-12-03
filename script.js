@@ -60,6 +60,11 @@
     vimeo: '<path d="M3 8.5l1 1.2s2-1.5 2.6-.7c.6.8 2.7 9.6 4.2 9.6 1.6 0 6.3-5.7 8.4-10.5 1.2-2.8-1.9-4.8-5-1.6 1.6-.9 3 .5 1.9 2.4-1.1 2-2.6 4-3.2 4-.6 0-1.8-6.8-2.6-8.4-.7-1.5-3.2.3-7.3 4z"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
   };
+  // Real brand logos (white, sitting on the brand-coloured tile from styles.css)
+  const brandLogo = (name) => ({
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.25" cy="6.75" r="1.25" fill="#fff"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>'
+  }[name] || icon(name));
   const icon = (name, cls = "") =>
     `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ICONS.link}</svg>`;
 
@@ -394,6 +399,34 @@
       </section>`;
     },
 
+    // Instagram / X cards with their logos (sits just before the FAQ)
+    socials() {
+      const list = (S.socials || []).filter((s) => s.url);
+      if (!list.length) return "";
+      const fo = S.follow || {};
+      const handle = (u) => {
+        try { const first = new URL(u).pathname.split("/").filter(Boolean)[0]; return first ? `@${first}` : ""; }
+        catch { return ""; }
+      };
+      return `
+      <section class="section socials" id="socials">
+        <div class="wrap">
+          ${fo.heading ? head(fo, "center") : ""}
+          <div class="social-cards">
+            ${list.map((s) => {
+              const h = s.handle || handle(s.url);
+              return `
+              <a class="social-card reveal" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener" aria-label="${esc(s.name)} ${esc(h)} (opens in a new tab)">
+                <span class="social-logo ${esc(s.icon)}">${brandLogo(s.icon)}</span>
+                <span class="social-text"><strong>${esc(s.name)}</strong>${h ? `<span>${esc(h)}</span>` : ""}</span>
+                <span class="social-go" aria-hidden="true">${icon("arrowRight")}</span>
+              </a>`;
+            }).join("")}
+          </div>
+        </div>
+      </section>`;
+    },
+
     faq() {
       const f = S.faq || {};
       return `
@@ -525,7 +558,8 @@
     const f = S.footer || {};
     const b = S.brand || {};
     const c = S.contact || {};
-    const socials = (S.socials || []).filter((s) => s.url);
+    // the "socials" section shows these above the FAQ, so the footer skips them then
+    const socials = (S.sections || []).includes("socials") ? [] : (S.socials || []).filter((s) => s.url);
     const name = b.name || "";
     $("#footer").innerHTML = `
       <div class="wrap">
