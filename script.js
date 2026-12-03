@@ -358,7 +358,6 @@
 
     about() {
       const a = S.about || {};
-      const c = S.contact || {};
       return `
       <section class="section" id="about">
         <div class="wrap about-grid">
@@ -367,13 +366,16 @@
             ${a.photo ? `<img src="${esc(safeUrl(a.photo))}" alt="${esc(S.brand?.name)}" loading="lazy">` : ""}
           </div>
           <div class="about-text">
-            ${a.eyebrow ? `<span class="eyebrow reveal">${esc(a.eyebrow)}</span>` : ""}
-            <h2 class="reveal">${rich(a.heading)}</h2>
-            ${(a.paragraphs || []).map((t) => `<p class="reveal">${esc(t)}</p>`).join("")}
+            <div class="about-intro">
+              ${a.eyebrow ? `<span class="eyebrow reveal">${esc(a.eyebrow)}</span>` : ""}
+              <h2 class="reveal">${rich(a.heading)}</h2>
+              ${(a.paragraphs || []).map((t) => `<p class="reveal">${esc(t)}</p>`).join("")}
+            </div>
             ${(a.tools || []).length ? `
-              <p class="label reveal">${esc(a.toolsLabel || "")}</p>
-              <ul class="tools reveal">${a.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-            ${c.location ? `<p class="location reveal">${icon("pin")}<span>${esc(c.location)}</span></p>` : ""}
+              <div class="about-tools">
+                <p class="label reveal">${esc(a.toolsLabel || "")}</p>
+                <ul class="tools reveal">${a.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+              </div>` : ""}
           </div>
         </div>
       </section>`;
