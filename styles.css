@@ -934,6 +934,9 @@ details[open] .plus::after { rotate: 0deg; }
 /* phones: the desktop header, scaled down to fit (Apple-style small nav text) */
 @media (max-width: 600px) {
   .hero h1.h1-lines { font-size: calc((100vw - var(--pad) * 2) / 14.6); }
+  /* hero buttons side by side like desktop (owner's request), a little more compact */
+  .hero-ctas { flex-wrap: nowrap; gap: 10px; }
+  .hero-ctas .btn-lg { height: 50px; padding: 0 20px; gap: 8px; font-size: 15px; }
   .nav { padding: 10px 8px 0; }
   .nav-inner { height: 52px; gap: 6px; padding: 0 5px 0 8px; }
   .brand { gap: 6px; font-size: 16px; }
@@ -945,6 +948,11 @@ details[open] .plus::after { rotate: 0deg; }
 }
 @media (max-width: 420px) {
   .t-card .stars { display: none; }
+}
+@media (max-width: 370px) {
+  .hero-ctas { gap: 8px; }
+  .hero-ctas .btn-lg { height: 46px; padding: 0 15px; gap: 6px; font-size: 14px; }
+  .hero-ctas .btn-lg .i { width: 16px; height: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
