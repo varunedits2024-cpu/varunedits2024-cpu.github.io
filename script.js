@@ -258,7 +258,9 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             ${h.availability ? `<p class="status reveal"><span class="dot"></span>${esc(h.availability)}</p>` : ""}
-            <h1 class="reveal">${rich(h.headline).replace(/\n/g, "<br>")}</h1>
+            ${h.headline?.includes("\n")
+              ? `<h1 class="reveal h1-lines">${rich(h.headline).split("\n").map((l) => `<span class="h1-line">${l}</span>`).join("")}</h1>`
+              : `<h1 class="reveal">${rich(h.headline)}</h1>`}
             ${h.subheadline ? `<p class="hero-sub reveal ${isCaps(h.subheadline) ? "caps" : ""}">${esc(h.subheadline)}</p>` : ""}
             <div class="hero-ctas reveal">
               ${h.primaryButton ? `<a class="btn btn-primary btn-glossy btn-lg" href="${esc(safeUrl(h.primaryLink || "#work"))}"><span>${esc(h.primaryButton)}</span>${icon("arrowRight")}</a>` : ""}
@@ -759,15 +761,32 @@
     }
   }
 
+  // Headline written on separate lines (\n in config) keeps exactly those lines on every
+  // screen, like desktop. styles.css sizes it to the phone's width; this only shrinks it a
+  // little more if a line would still stick out (other fonts, very narrow phones).
+  function fitHeadline() {
+    const h1 = $(".hero h1.h1-lines");
+    if (!h1) return;
+    h1.style.fontSize = "";
+    const box = h1.closest(".wrap");
+    const cs = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const widest = Math.max(...$$(".h1-line", h1).map((l) => l.scrollWidth));
+    if (room > 0 && widest > room) {
+      h1.style.fontSize = `${(parseFloat(getComputedStyle(h1).fontSize) * room / widest * 0.98).toFixed(2)}px`;
+    }
+  }
+
   function initFitNav() {
-    fitNav();
+    const fit = () => { fitNav(); fitHeadline(); };
+    fit();
     let queued = false;
     window.addEventListener("resize", () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; fitNav(); });
+      requestAnimationFrame(() => { queued = false; fit(); });
     });
-    if (document.fonts?.ready) document.fonts.ready.then(fitNav);
+    if (document.fonts?.ready) document.fonts.ready.then(fit);
   }
 
   function initFilters() {

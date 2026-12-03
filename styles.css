@@ -288,6 +288,7 @@ img.fade.loaded { opacity: 1; }
   70%, 100% { box-shadow: 0 0 0 10px transparent; }
 }
 .hero h1 { margin-top: 28px; font-size: clamp(32px, 5vw, 68px); line-height: 1.05; letter-spacing: -.025em; }
+.h1-line { display: block; white-space: nowrap; }   /* each \n line in config stays one line */
 .hero-sub { margin-top: 26px; max-width: 620px; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); }
 .hero-sub.caps { max-width: 600px; font-size: clamp(12.5px, 1.15vw, 15px); line-height: 1.85; letter-spacing: .08em; }
 .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 38px; }
@@ -887,8 +888,7 @@ details[open] .plus::after { rotate: 0deg; }
 .nav.compact .nav-email { display: block; }
 
 @media (max-width: 860px) {
-  .about-grid, .faq-grid { grid-template-columns: 1fr; }
-  .about-photo { max-width: 440px; }
+  .faq-grid { grid-template-columns: 1fr; }
   .faq-grid .sec-head { position: static; }
 }
 @media (max-width: 720px) {
@@ -899,12 +899,26 @@ details[open] .plus::after { rotate: 0deg; }
   .trusted-text { font-size: 14px; }
   .service { padding: 26px; }
   .footer-cols { width: 100%; justify-content: space-between; }
-  .flow { max-width: 420px; }
-  .flow-steps { grid-template-columns: 1fr; gap: 34px; }
-  .flow-step { flex-direction: row; align-items: flex-start; gap: 18px; text-align: left; }
-  .flow-step:nth-child(even) { padding-top: 0; padding-left: 44px; }
-  .flow-text { margin-top: 3px; }
-  .flow-text p { max-width: none; margin-left: 0; }
+  /* Process stays a row of 4 like desktop, only smaller */
+  .process .sec-head { margin-bottom: 32px; }
+  .flow-steps { gap: 8px; }
+  .flow-step:nth-child(even) { padding-top: 48px; }
+  .flow-node { width: 36px; height: 36px; font-size: 11px; }
+  .flow-step.on .flow-node { box-shadow: 0 0 0 4px var(--tint); }
+  .flow-dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 4px var(--tint), 0 0 12px color-mix(in oklab, var(--accent) 60%, transparent); }
+  .flow-text { margin-top: 11px; }
+  .flow-text h3 { font-size: 13px; line-height: 1.25; letter-spacing: -.01em; }
+  .flow-text p { margin-top: 5px; font-size: 11px; line-height: 1.45; }
+  /* About stays photo-left / text-right like desktop, with smaller text */
+  .about-grid { gap: 16px; }
+  .about-text .eyebrow { gap: 6px; margin-bottom: 8px; font-size: 12px; }
+  .about-text h2 { font-size: 25px; }
+  .about-text > p:not(.label):not(.location) { margin-top: 10px; font-size: 12.5px; line-height: 1.5; }
+  .about-text .label { margin-top: 16px; font-size: 10px; }
+  .tools { gap: 5px; margin-top: 8px; }
+  .tools li { padding: 5px 9px; font-size: 10.5px; }
+  .location { gap: 5px; margin-top: 14px; font-size: 11.5px; }
+  .location .i { width: 14px; height: 14px; }
   .t-card { padding: 20px; margin-bottom: 48px; }
   .t-bubble { font-size: 16px; }
 }
@@ -919,6 +933,7 @@ details[open] .plus::after { rotate: 0deg; }
 }
 /* phones: the desktop header, scaled down to fit (Apple-style small nav text) */
 @media (max-width: 600px) {
+  .hero h1.h1-lines { font-size: calc((100vw - var(--pad) * 2) / 14.6); }
   .nav { padding: 10px 8px 0; }
   .nav-inner { height: 52px; gap: 6px; padding: 0 5px 0 8px; }
   .brand { gap: 6px; font-size: 16px; }
